@@ -6,11 +6,11 @@
 
 The plugin configuration is extremely simple, options include
 
-**Enable debugging**  - Enable debugging mode, when required will increase logging information to assist in identifying issues
+*  **Enable debugging**  - Enable debugging mode, when required will increase logging information to assist in identifying issues
 
-**Polling Frequency**  - The frequency that the plugin will poll the wifi controller to update status, control and consumption data
+*  **Polling Frequency**  - The frequency that the plugin will poll the wifi controller to update status, control and consumption data
 
-**Request Timeout** - The timeout period for making API requests to the wifi controller
+*  **Request Timeout** - The timeout period for making API requests to the wifi controller
 
 Once the plugin is configured, you can now go ahead and create a wifi controller device
 
@@ -26,6 +26,57 @@ The second option is to choose if your unit is configured for Celsius or Fahrenh
 
 ![Device Details](https://user-images.githubusercontent.com/12731595/120515894-b3a7ed80-c3c6-11eb-96f3-473f85c413af.png)
 
-The Daikin Device does not maintain separate Setpoints for Cooling and Heating (as you change mode the setpoint remains the same) so the Cool and Heat setpoints in Indigo are synchronised.
+The Daikin Device does not maintain separate Setpoints for Cooling and Heating (as you change mode the setpoint remains the same) so the Cool and Heat setpoints in Indigo are synchronised and not maintained independently, the exception being if you move from Dry or Fan only mode, then the last used Heat, Cool or Auto setpoint is restored.
+
+The main device state shows the actual room temperature (as well as in the device details pane)
+
+The Air Conditioning mode can be set from the menu pull down in the thermostat controls, and can switch between
+* Off - the AC unit will be powered off
+* Heat On - AC unit in heat mode
+* Cool On - AC unit in cool mode
+* Auto Heat/Cool Mode
+
+The Program Heat, Program Cool and Program Auto modes are not supported, but when set via a device action Program Heat will actually select Heat mode, with the others following the same pattern
+
+Total Usage shows the total cumulative energy consumption for the AC unit in kWh for up to a maximum of 2 years.  The reset is not implemented as this is synchronised to the device itself.
+
+## Custom states
+
+**auto_setpoint, cool_setpoint, heat_setpoint** are read only states that represent the last used setpoint for those functions when the device is in Dry or Fan Only Mode (the normal setpoint will show "--")
+
+**fan_direction** shows the fan direction status, as either an alpha numeric or descriptive text as the Indigo UiValue
+* Value 0 - No motion
+* Value 1 - Vertical Motion
+* Value 2 - Horizontal Motion
+* Value 3 - Vertical and Horizontal Motion
+
+**fan_rate** shows the fan speed as
+* Value A - Automatic
+* Value B - Silent
+* Value 3 - Speed Level 1
+* Value 4 - Speed Level 2
+* Value 5 - Speed Level 3
+* Value 6 - Speed Level 4
+* Value 7 - Speed Level 5
+
+**outside_temp** the temperature measured by the outside unit
+
+**mode** shows the operating mode raw device state
+* Value 2 - Dry/Dehumidify Mode
+* Value 3 - Cool Mode
+* Value 4 - Heat Mode
+* Value 6 - Fan Only Mode
+* Value 0/1/7 - Automatic Mode
+
+**Operation Mode** maps to the Indigo operation modes
+* Auto - for automatic mode
+* De-Humidify - for De-Humidify/Dry mode
+* Cooling - Cool Mode
+* Heating - Heat Mode
+* Fan - Fan Only Mode
+
+
+
+
 
 
