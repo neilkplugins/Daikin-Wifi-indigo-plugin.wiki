@@ -75,6 +75,22 @@ Total Usage shows the total cumulative energy consumption for the AC unit in kWh
 * Heating - Heat Mode
 * Fan - Fan Only Mode
 
+**setpoint_humidity** shows the target humidity when in Dry mode
+
+**setpoint_temp** is the main device setpoint, synchronised with the Indigo cool/heat setpoint
+
+**today_cool_consump, today_heat_consump, week_cool_consump, week_heat_consump, year_cool_consump, year_heat_consump** 
+
+all show the energy consumption in kWh for respective period.
+
+**unit_power** shows the overall power state
+
+# Device Custom Actions
+
+![](https://user-images.githubusercontent.com/12731595/120520848-32ebf000-c3cc-11eb-9426-22474b841ad9.png)
+
+These are largely self explanatory and allow you to set the device to modes not supportive by the native Indigo thermostat device.
+
 
 
 
