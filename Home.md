@@ -16,15 +16,17 @@ Once the plugin is configured, you can now go ahead and create a wifi controller
 
 # Device Creation 
 
-![Device Creation dialogue](https://user-images.githubusercontent.com/12731595/120515037-cf5ec400-c3c5-11eb-8b9f-80ba9fb34f16.png)
+![Device Creation dialogue](https://user-images.githubusercontent.com/12731595/120919075-a719e280-c6af-11eb-856e-57a49a26b9ea.png)
 
-The device only has two configuration options, the first is the IP address of the wifi controller.  This is validated and you will not be able to close the window unless a connection can be made to a controller at the address you enter.
+The device has three configuration options, the first is the IP address of the wifi controller.  This is validated and you will not be able to close the window unless a connection can be made to a controller at the address you enter.
 
 The second option is to choose if your unit is configured for Celsius or Fahrenheit and must match the configuration of your AC unit.  It does not translate the values, it simply impacts the presentation of the temperature in the UI states, and the temperature range validation for set points.
 
+The third option defines the behaviour of the native Indigo Cool and Heat Setpoints. If you select "Synchronise Indigo and Controller Set Points" then changes made to the set points via the Daikin App or the Remote will be synchronised and change the setpoint in the device instance of the plugin.  This is the most likely expected behaviour, but if you effectively want Indigo to maintain Setpoints as you for example change mode and ignore any manual changes then you can deselect this. The device state "setpoint_temp" will reflect the current actual setpoint if the control has been overridden.
+
 # Device Details and Custom States
 
-![Device Details](https://user-images.githubusercontent.com/12731595/120515894-b3a7ed80-c3c6-11eb-96f3-473f85c413af.png)
+![Device Details](https://user-images.githubusercontent.com/12731595/120919132-f19b5f00-c6af-11eb-8fff-100b5fbad5ec.png)
 
 The Daikin Device does not maintain separate Setpoints for Cooling and Heating (as you change mode the setpoint remains the same) so the Cool and Heat setpoints in Indigo are synchronised and not maintained independently, the exception being if you move from Dry or Fan only mode, then the last used Heat, Cool or Auto setpoint is restored.
 
@@ -42,7 +44,7 @@ Total Usage shows the total cumulative energy consumption for the AC unit in kWh
 
 ## Custom states
 
-**auto_setpoint, cool_setpoint, heat_setpoint** are read only states that represent the last used setpoint for those functions when the device is in Dry or Fan Only Mode (the normal setpoint will show "--")
+**auto_setpoint, last_cool_setpoint, last_heat_setpoint** are states that represent the last used setpoint for those functions when the device is in Dry or Fan Only Mode (the normal setpoint will show "--").
 
 **fan_direction** shows the fan direction status, as either an alpha numeric or descriptive text as the Indigo UiValue
 * Value 0 - No motion
@@ -87,7 +89,7 @@ all show the energy consumption in kWh for respective period.
 
 # Device Custom Actions
 
-![](https://user-images.githubusercontent.com/12731595/120520848-32ebf000-c3cc-11eb-9426-22474b841ad9.png)
+![](https://user-images.githubusercontent.com/12731595/120919582-4213bc00-c6b2-11eb-838f-be0364b8a737.png)
 
 These are largely self explanatory and allow you to set the device to modes not supportive by the native Indigo thermostat device.
 
